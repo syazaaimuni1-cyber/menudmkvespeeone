@@ -36,8 +36,9 @@ Jika mahu logo rasmi KVSP1/KPM, letakkan fail logo dalam folder dan ubah bahagia
 
 KEMAS KINI AUTO HARI / MINGGU
 - Minggu bermula pada hari Ahad dan berakhir pada hari Sabtu.
-- Kiraan minggu bermula semula pada Minggu 1 apabila bulan baharu bermula, dan dihadkan kepada Minggu 1 hingga 4.
-- Contoh: 25 Oktober 2026 = Minggu 4; 1 November 2026 = Minggu 1.
+- Menu berputar berterusan Minggu 1 -> 2 -> 3 -> 4 -> 1 tanpa mengira bulan.
+- Titik rujukan: Ahad 29 November 2026 = Minggu 1 (ubah WEEK_ANCHOR_SERIAL dalam app.js jika perlu).
+- Contoh: 22 November 2026 = Minggu 4; 29 November 2026 = Minggu 1; 6 Disember 2026 = Minggu 2; 20 Disember 2026 = Minggu 4; 27 Disember 2026 = Minggu 1; 3 Januari 2027 = Minggu 2.
 - Pengguna masih boleh pilih minggu/hari lain secara manual. Butang "Hari Ini" kembali ke paparan automatik.
 - Logo rasmi KVSP1 disimpan sebagai logo-kvsp1.jpg.
 
@@ -48,7 +49,7 @@ UPDATE PAPARAN AKTIF (WAKTU RASMI)
 - /api/time.js membekalkan timestamp server; paparan tidak menggunakan jam device untuk menentukan hari/waktu aktif.
 - Zon masa paparan: Asia/Kuala_Lumpur (MYT, UTC+8).
 - Jadual sesi: 06:30-07:15, 13:10-14:00, 17:00-17:30, 18:00-19:00, 22:00-22:30.
-- Minggu dikira mengikut bulan (Ahad-Sabtu, maksimum Minggu 4).
+- Minggu berputar berterusan (Ahad-Sabtu, Minggu 1-4 kemudian kembali Minggu 1), rujukan 29 Nov 2026 = Minggu 1.
 - Paparan Aktif sentiasa ikut hari/minggu/waktu rasmi walaupun pengguna meneroka menu lain secara manual.
 - Bahagian Menu Harian/Mingguan auto ke hari semasa apabila laman dibuka; pengguna masih boleh pilih hari/minggu lain.
 

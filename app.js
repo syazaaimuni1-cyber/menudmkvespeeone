@@ -71,13 +71,14 @@
 
   // Masa rasmi & kalendar menu automatik.
   // Minggu bermula pada hari Ahad dan berakhir pada hari Sabtu.
-  // Kiraan minggu bermula semula pada Minggu 1 setiap kali bulan baharu bermula,
-  // dan dihadkan kepada Minggu 1 hingga Minggu 4 sahaja.
+  // Menu berputar berterusan: Minggu 1 -> 2 -> 3 -> 4 -> 1 ... tanpa mengira bulan.
+  // Titik rujukan: Ahad 29 November 2026 = Minggu 1. Setiap 7 hari (Ahad-Sabtu) minggu bertukar.
   // Semua pengiraan hari, minggu dan sesi aktif menggunakan waktu rasmi server,
   // kemudian ditafsirkan dalam zon Asia/Kuala_Lumpur (MYT, UTC+8).
   const TIME_ZONE = 'Asia/Kuala_Lumpur';
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
-  const MAX_MENU_WEEK = 4;
+  const MENU_WEEK_COUNT = 4;
+  const WEEK_ANCHOR_SERIAL = Date.UTC(2026, 10, 29); // Ahad 29 Nov 2026 = Minggu 1
   // Susunan paparan tab hari (Ahad -> Sabtu). Nilai ialah indeks dalam data.js
   // (0 = Isnin ... 6 = Ahad), jadi kandungan data.js tidak diubah.
   const DAY_DISPLAY_ORDER = [6, 0, 1, 2, 3, 4, 5];
@@ -133,9 +134,9 @@
     const daySerial = Date.UTC(year, month - 1, day);
     const jsDay = new Date(daySerial).getUTCDay(); // 0 = Ahad ... 6 = Sabtu
     const dayIndex = jsDay === 0 ? 6 : jsDay - 1;  // indeks data.js: 0 = Isnin ... 6 = Ahad
-    const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
-    const weekOfMonth = Math.floor((day - 1 + firstWeekday) / 7) + 1; // minggu Ahad-Sabtu dalam bulan
-    const week = Math.min(MAX_MENU_WEEK, weekOfMonth);
+    // Bilangan minggu penuh (Ahad-Sabtu) dari titik rujukan; boleh negatif untuk tarikh lebih awal.
+    const weeksFromAnchor = Math.floor((daySerial - WEEK_ANCHOR_SERIAL) / (7 * MS_PER_DAY));
+    const week = (((weeksFromAnchor % MENU_WEEK_COUNT) + MENU_WEEK_COUNT) % MENU_WEEK_COUNT) + 1;
     return { year, month, day, dayIndex, week, daySerial };
   }
 
